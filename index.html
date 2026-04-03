@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a73e8" />
+  <meta name="description" content="Google Tarjimon kloni - ovozli xabar va matn tarjimasi" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tarjimon" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Tarjimon</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue: #1a73e8;
+      --blue-dark: #1557b0;
+      --blue-light: #e8f0fe;
+      --blue-mid: #d2e3fc;
+      --surface: #ffffff;
+      --surface-2: #f8f9fa;
+      --surface-3: #f1f3f4;
+      --border: #dadce0;
+      --text-primary: #202124;
+      --text-secondary: #5f6368;
+      --text-hint: #9aa0a6;
+      --green: #1e8e3e;
+      --red: #d93025;
+      --shadow-sm: 0 1px 3px rgba(60,64,67,0.15), 0 1px 2px rgba(60,64,67,0.1);
+      --shadow-md: 0 2px 6px rgba(60,64,67,0.15), 0 1px 3px rgba(60,64,67,0.1);
+      --shadow-lg: 0 4px 12px rgba(60,64,67,0.15), 0 2px 6px rgba(60,64,67,0.1);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+      --font: 'Google Sans', 'Roboto', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --surface: #202124;
+      --surface-2: #292a2d;
+      --surface-3: #35363a;
+      --border: #3c4043;
+      --text-primary: #e8eaed;
+      --text-secondary: #9aa0a6;
+      --text-hint: #5f6368;
+      --blue-light: #1e3a5f;
+      --blue-mid: #1a3a6b;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 2px 6px rgba(0,0,0,0.4);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { height: 100%; font-size: 16px; }
+
+    body {
+      font-family: var(--font);
+      background: var(--surface-2);
+      color: var(--text-primary);
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+      overscroll-behavior: none;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-icon svg { width: 24px; height: 24px; }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.3px;
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-3);
+      color: var(--text-primary);
+    }
+
+    .icon-btn .material-icons-round { font-size: 22px; }
+
+    /* ===== NAV TABS ===== */
+    .nav-tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tabs-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 0;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 3px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-tab .material-icons-round { font-size: 18px; }
+
+    .nav-tab:hover { color: var(--blue); background: var(--blue-light); }
+
+    .nav-tab.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* ===== LANGUAGE BAR ===== */
+    .lang-bar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .lang-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 8px;
+      gap: 4px;
+    }
+
+    .lang-section::-webkit-scrollbar { display: none; }
+
+    .lang-btn {
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lang-btn:hover { background: var(--surface-3); color: var(--text-primary); }
+
+    .lang-btn.active {
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .lang-btn.detect { font-style: italic; }
+
+    .lang-more-btn {
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lang-more-btn:hover { background: var(--surface-3); color: var(--text-primary); }
+    .lang-more-btn .material-icons-round { font-size: 18px; }
+
+    .lang-swap {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      transition: all var(--transition);
+      flex-shrink: 0;
+      margin: 0 4px;
+    }
+
+    .lang-swap:hover { background: var(--blue-light); transform: rotate(180deg); }
+    .lang-swap .material-icons-round { font-size: 22px; }
+    .lang-swap:disabled { color: var(--text-hint); pointer-events: none; }
+
+    .lang-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ===== TRANSLATION PANELS ===== */
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .panels { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+    }
+
+    .panel:focus-within { box-shadow: var(--shadow-md); }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 8px 0 8px;
+    }
+
+    .panel-lang-label {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* ===== TEXTAREA ===== */
+    .source-area {
+      width: 100%;
+      min-height: 200px;
+      max-height: 400px;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 16px;
+      font-family: var(--font);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--text-primary);
+      background: transparent;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .source-area { font-size: 20px; min-height: 160px; }
+    }
+
+    .source-area::placeholder { color: var(--text-hint); }
+
+    .result-area {
+      width: 100%;
+      min-height: 200px;
+      padding: 16px;
+      font-family: var(--font);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--blue);
+      background: var(--blue-light);
+      line-height: 1.5;
+      word-break: break-word;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .result-area { font-size: 20px; min-height: 160px; }
+    }
+
+    .result-placeholder {
+      color: var(--text-hint);
+      font-weight: 300;
+    }
+
+    .transliteration {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      padding: 0 16px 8px;
+      font-style: italic;
+    }
+
+    /* ===== CHAR COUNT ===== */
+    .char-count {
+      font-size: 12px;
+      color: var(--text-hint);
+      padding: 4px 16px 8px;
+      text-align: right;
+    }
+
+    .char-count.near-limit { color: var(--red); }
+
+    /* ===== PANEL ACTIONS ===== */
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      border-top: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .action-btn:hover { background: var(--surface-3); color: var(--text-primary); }
+    .action-btn.active { color: var(--blue); }
+    .action-btn .material-icons-round { font-size: 18px; }
+
+    .action-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* ===== MIC BUTTON ===== */
+    .mic-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .mic-btn .material-icons-round { font-size: 20px; }
+
+    .mic-btn.idle {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .mic-btn.idle:hover {
+      background: var(--surface-3);
+      color: var(--text-primary);
+    }
+
+    .mic-btn.listening {
+      background: var(--red);
+      color: white;
+      animation: mic-pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes mic-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217,48,37,0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(217,48,37,0); }
+    }
+
+    .mic-waves {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--red);
+      opacity: 0;
+      animation: wave-out 1.2s ease-out infinite;
+    }
+
+    .mic-waves:nth-child(2) { animation-delay: 0.4s; }
+
+    @keyframes wave-out {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    .spacer { flex: 1; }
+
+    /* ===== CLEAR BUTTON ===== */
+    .clear-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: var(--surface-3);
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .clear-btn:hover { background: var(--border); color: var(--text-primary); }
+    .clear-btn .material-icons-round { font-size: 16px; }
+
+    /* ===== LOADING ===== */
+    .loading-dots {
+      display: flex;
+      gap: 6px;
+      padding: 16px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+      animation: bounce 1s ease-in-out infinite;
+    }
+
+    .dot:nth-child(2) { animation-delay: 0.15s; }
+    .dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-8px); }
+    }
+
+    /* ===== LANGUAGE MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fade-in 0.2s ease;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slide-up 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    @keyframes slide-up {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .modal-search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-search .material-icons-round { color: var(--text-secondary); font-size: 20px; }
+
+    .modal-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: var(--font);
+      font-size: 16px;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .modal-search input::placeholder { color: var(--text-hint); }
+
+    .lang-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .lang-group-label {
+      padding: 8px 20px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-hint);
+    }
+
+    .lang-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: background var(--transition);
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .lang-item:hover { background: var(--surface-3); }
+
+    .lang-item.selected {
+      background: var(--blue-light);
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .lang-item .material-icons-round { font-size: 18px; color: var(--blue); }
+
+    /* ===== HISTORY ===== */
+    .history-section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .material-icons-round { font-size: 16px; }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .history-item:hover { box-shadow: var(--shadow-md); border-color: var(--blue); }
+
+    .history-content { flex: 1; min-width: 0; }
+
+    .history-langs {
+      font-size: 11px;
+      color: var(--text-hint);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .history-langs .material-icons-round { font-size: 12px; }
+
+    .history-source {
+      font-size: 15px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .history-result {
+      font-size: 14px;
+      color: var(--blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-del {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-hint);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .history-del:hover { background: var(--surface-3); color: var(--red); }
+    .history-del .material-icons-round { font-size: 18px; }
+
+    /* ===== TOAST ===== */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #323232;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+      animation: toast-in 0.3s cubic-bezier(0.4,0,0.2,1);
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .toast { background: #5f6368; }
+
+    .toast .material-icons-round { font-size: 18px; }
+    .toast.success .material-icons-round { color: #4caf50; }
+    .toast.error .material-icons-round { color: var(--red); }
+    .toast.info .material-icons-round { color: var(--blue); }
+
+    @keyframes toast-in {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ===== TRANSLATE BTN (mobile) ===== */
+    .translate-btn {
+      display: none;
+      width: 100%;
+      padding: 14px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background var(--transition);
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .translate-btn .material-icons-round { font-size: 20px; }
+
+    .translate-btn:hover { background: var(--blue-dark); }
+
+    @media (max-width: 768px) {
+      .translate-btn { display: flex; }
+    }
+
+    /* ===== VOICE PANEL ===== */
+    .voice-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .voice-panel.active {
+      display: block;
+      animation: fade-in 0.3s ease;
+    }
+
+    .voice-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--red);
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .voice-circle .material-icons-round { color: white; font-size: 36px; }
+
+    .voice-circle::before, .voice-circle::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--red);
+      animation: voice-wave 1.5s ease-out infinite;
+    }
+
+    .voice-circle::after { animation-delay: 0.5s; }
+
+    @keyframes voice-wave {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    .voice-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .voice-hint {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .voice-stop-btn {
+      padding: 10px 24px;
+      border: 1px solid var(--border);
+      background: transparent;
+      border-radius: 24px;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .voice-stop-btn:hover { background: var(--surface-3); }
+
+    /* ===== STAR BUTTON ===== */
+    .star-btn.starred .material-icons-round { color: #fbbc04; }
+
+    /* ===== COPY SUCCESS ===== */
+    .copy-btn.copied { color: var(--green); }
+
+    /* ===== OFFLINE BADGE ===== */
+    .offline-banner {
+      display: none;
+      background: #ea4335;
+      color: white;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .offline-banner.visible { display: block; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-hint); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      main { padding: 16px 12px; }
+      .header-inner { padding: 0 12px; }
+      .nav-tabs-inner { padding: 0 12px; }
+      .lang-btn { padding: 10px 12px; font-size: 13px; }
+    }
+
+    /* ===== INSTALL PROMPT ===== */
+    .install-prompt {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      padding: 16px;
+      z-index: 300;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-prompt.show { display: flex; animation: slide-up 0.3s ease; }
+
+    .install-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--blue);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .install-icon .material-icons-round { color: white; font-size: 24px; }
+
+    .install-text { flex: 1; }
+    .install-text strong { display: block; font-size: 14px; color: var(--text-primary); margin-bottom: 2px; }
+    .install-text span { font-size: 12px; color: var(--text-secondary); }
+
+    .install-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .install-btn {
+      padding: 8px 16px;
+      border: none;
+      background: var(--blue);
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+
+    .install-btn:hover { background: var(--blue-dark); }
+
+    .install-dismiss {
+      padding: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-secondary);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: background var(--transition);
+    }
+
+    .install-dismiss:hover { background: var(--surface-3); }
+    .install-dismiss .material-icons-round { font-size: 18px; }
+
+    /* ===== RESULT PANEL SPECIAL ===== */
+    .panel.result-panel {
+      background: var(--blue-light);
+      border-color: var(--blue-mid);
+    }
+
+    /* ===== FEEDBACK ===== */
+    .feedback-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 0 8px 8px;
+    }
+
+    .feedback-label {
+      font-size: 12px;
+      color: var(--text-hint);
+      margin-right: 4px;
+    }
+
+    .feedback-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .feedback-btn:hover { background: var(--surface-3); }
+    .feedback-btn .material-icons-round { font-size: 16px; }
+    .feedback-btn.liked { color: var(--blue); }
+    .feedback-btn.disliked { color: var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- Offline Banner -->
+<div class="offline-banner" id="offlineBanner">
+  <span class="material-icons-round" style="font-size:16px;vertical-align:middle;margin-right:6px">wifi_off</span>
+  Internetga ulanish yo'q. Tarjima ishlamasligi mumkin.
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+        </svg>
+      </div>
+      <span class="logo-text">Tarjimon</span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" title="Tema">
+        <span class="material-icons-round">dark_mode</span>
+      </button>
+      <button class="icon-btn" id="historyToggleBtn" title="Tarix">
+        <span class="material-icons-round">history</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Nav Tabs -->
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="nav-tab active" data-tab="text">
+      <span class="material-icons-round">text_fields</span>
+      Matn
+    </button>
+    <button class="nav-tab" data-tab="voice">
+      <span class="material-icons-round">mic</span>
+      Ovoz
+    </button>
+    <button class="nav-tab" data-tab="saved">
+      <span class="material-icons-round">bookmark</span>
+      Saqlangan
+    </button>
+    <button class="nav-tab" data-tab="history">
+      <span class="material-icons-round">history</span>
+      Tarix
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- Language Bar -->
+  <div class="lang-bar" id="langBar">
+    <!-- Source languages -->
+    <div class="lang-section" id="sourceLangs">
+      <button class="lang-btn detect active" data-lang="auto">Tilni aniqlash</button>
+      <button class="lang-btn" data-lang="uz">O'zbekcha</button>
+      <button class="lang-btn" data-lang="ru">Русский</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-more-btn" id="moreSourceBtn">
+        Ko'proq
+        <span class="material-icons-round">expand_more</span>
+      </button>
+    </div>
+
+    <!-- Swap -->
+    <button class="lang-swap" id="swapBtn" title="Tillarni almashtirish">
+      <span class="material-icons-round">swap_horiz</span>
+    </button>
+
+    <div class="lang-divider"></div>
+
+    <!-- Target languages -->
+    <div class="lang-section" id="targetLangs">
+      <button class="lang-btn" data-lang="uz">O'zbekcha</button>
+      <button class="lang-btn active" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ru">Русский</button>
+      <button class="lang-more-btn" id="moreTargetBtn">
+        Ko'proq
+        <span class="material-icons-round">expand_more</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Voice Panel -->
+  <div class="voice-panel" id="voicePanel">
+    <div class="voice-circle">
+      <span class="material-icons-round">mic</span>
+    </div>
+    <div class="voice-text" id="voiceStatusText">Gapiring...</div>
+    <div class="voice-hint">Tarjima qilinadigan so'zlarni ayting</div>
+    <button class="voice-stop-btn" id="voiceStopBtn">To'xtatish</button>
+  </div>
+
+  <!-- Translation Panels -->
+  <div class="panels" id="panels">
+    <!-- Source Panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-lang-label" id="sourceLangLabel">O'zbekcha</span>
+      </div>
+
+      <div style="position:relative">
+        <textarea
+          class="source-area"
+          id="sourceText"
+          placeholder="Tarjima qilish uchun matn kiriting..."
+          maxlength="5000"
+          spellcheck="true"
+          autocomplete="off"
+        ></textarea>
+        <button class="clear-btn" id="clearBtn" style="display:none" title="O'chirish">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+
+      <div class="char-count" id="charCount">0 / 5000</div>
+
+      <div class="panel-actions">
+        <!-- Mic -->
+        <div style="position:relative;display:inline-flex">
+          <button class="mic-btn idle" id="micBtn" title="Ovozli kiritish">
+            <span class="material-icons-round">mic</span>
+          </button>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- Copy source -->
+        <button class="action-btn" id="copySourceBtn" title="Nusxalash" disabled>
+          <span class="material-icons-round">content_copy</span>
+        </button>
+
+        <!-- Paste -->
+        <button class="action-btn" id="pasteBtn" title="Joylashtirish">
+          <span class="material-icons-round">content_paste</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="panel result-panel">
+      <div class="panel-header">
+        <span class="panel-lang-label" id="targetLangLabel">English</span>
+      </div>
+
+      <div class="result-area" id="resultArea">
+        <span class="result-placeholder">Tarjima bu yerda ko'rinadi</span>
+      </div>
+
+      <div class="transliteration" id="transliteration" style="display:none"></div>
+
+      <div class="panel-actions">
+        <!-- TTS result -->
+        <button class="action-btn" id="listenResultBtn" title="Eshitish" disabled>
+          <span class="material-icons-round">volume_up</span>
+        </button>
+
+        <div class="spacer"></div>
+
+        <!-- Feedback -->
+        <div class="feedback-row" style="padding:0">
+          <button class="feedback-btn" id="likeBtn" title="Yaxshi tarjima" disabled>
+            <span class="material-icons-round">thumb_up</span>
+          </button>
+          <button class="feedback-btn" id="dislikeBtn" title="Yomon tarjima" disabled>
+            <span class="material-icons-round">thumb_down</span>
+          </button>
+        </div>
+
+        <!-- Star/Save -->
+        <button class="action-btn star-btn" id="starBtn" title="Saqlash" disabled>
+          <span class="material-icons-round">star_border</span>
+        </button>
+
+        <!-- Copy result -->
+        <button class="action-btn copy-btn" id="copyResultBtn" title="Nusxalash" disabled>
+          <span class="material-icons-round">content_copy</span>
+        </button>
+
+        <!-- Share -->
+        <button class="action-btn" id="shareBtn" title="Ulashish" disabled>
+          <span class="material-icons-round">share</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Translate Button (mobile) -->
+  <button class="translate-btn" id="translateBtn">
+    <span class="material-icons-round">translate</span>
+    Tarjima qilish
+  </button>
+
+  <!-- History / Saved Section -->
+  <div class="history-section" id="historySection" style="display:none">
+    <div class="section-title">
+      <span class="material-icons-round">history</span>
+      <span id="sectionTitleText">So'nggi tarjimalar</span>
+      <button class="icon-btn" id="clearHistoryBtn" title="Barchasini o'chirish" style="margin-left:auto;width:32px;height:32px">
+        <span class="material-icons-round" style="font-size:18px">delete_sweep</span>
+      </button>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</main>
+
+<!-- Language Modal -->
+<div class="modal-overlay" id="langModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="material-icons-round" style="color:var(--blue)">language</span>
+      <span class="modal-title" id="modalTitle">Til tanlang</span>
+      <button class="icon-btn" id="closeModal">
+        <span class="material-icons-round">close</span>
+      </button>
+    </div>
+    <div class="modal-search">
+      <span class="material-icons-round">search</span>
+      <input type="text" placeholder="Til qidirish..." id="langSearch" />
+    </div>
+    <div class="lang-list" id="langList"></div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Install Prompt -->
+<div class="install-prompt" id="installPrompt">
+  <div class="install-icon">
+    <span class="material-icons-round">translate</span>
+  </div>
+  <div class="install-text">
+    <strong>Tarjimonni o'rnating</strong>
+    <span>Ilovani qurilmangizga qo'shing</span>
+  </div>
+  <div class="install-actions">
+    <button class="install-btn" id="installBtn">O'rnatish</button>
+    <button class="install-dismiss" id="dismissInstall">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+</div>
+
+<script>
+// =============================================
+// CONSTANTS & DATA
+// =============================================
+
+const LANGUAGES = [
+  { code: 'af', name: "Afrikaans" },
+  { code: 'sq', name: "Albancha" },
+  { code: 'am', name: "Amxarcha" },
+  { code: 'ar', name: "Arabcha" },
+  { code: 'hy', name: "Armancha" },
+  { code: 'az', name: "Ozarbayjoncha" },
+  { code: 'eu', name: "Baskcha" },
+  { code: 'be', name: "Belaruscha" },
+  { code: 'bn', name: "Bengalcha" },
+  { code: 'bs', name: "Bosniyacha" },
+  { code: 'bg', name: "Bolgarcha" },
+  { code: 'ca', name: "Kataloncha" },
+  { code: 'ceb', name: "Sebuano" },
+  { code: 'zh-CN', name: "Xitoycha (Soddalashtirilgan)" },
+  { code: 'zh-TW', name: "Xitoycha (An'anaviy)" },
+  { code: 'co', name: "Korsikancha" },
+  { code: 'hr', name: "Xorvatcha" },
+  { code: 'cs', name: "Chexcha" },
+  { code: 'da', name: "Daniyacha" },
+  { code: 'nl', name: "Gollandcha" },
+  { code: 'en', name: "Inglizcha" },
+  { code: 'eo', name: "Esperanto" },
+  { code: 'et', name: "Estoncha" },
+  { code: 'fi', name: "Fincha" },
+  { code: 'fr', name: "Fransuzcha" },
+  { code: 'fy', name: "Frizcha" },
+  { code: 'gl', name: "Galisiyacha" },
+  { code: 'ka', name: "Gruzincha" },
+  { code: 'de', name: "Nemischa" },
+  { code: 'el', name: "Yunoncha" },
+  { code: 'gu', name: "Gujaratcha" },
+  { code: 'ht', name: "Gaiti kreolcha" },
+  { code: 'ha', name: "Xausa" },
+  { code: 'haw', name: "Gavayicha" },
+  { code: 'he', name: "Ibroniycha" },
+  { code: 'hi', name: "Hindcha" },
+  { code: 'hmn', name: "Xmong" },
+  { code: 'hu', name: "Vengriyacha" },
+  { code: 'is', name: "Islandcha" },
+  { code: 'ig', name: "Igbo" },
+  { code: 'id', name: "Indoneziyacha" },
+  { code: 'ga', name: "Irlandcha" },
+  { code: 'it', name: "Italyancha" },
+  { code: 'ja', name: "Yaponcha" },
+  { code: 'jv', name: "Yavacha" },
+  { code: 'kn', name: "Kannada" },
+  { code: 'kk', name: "Qozoqcha" },
+  { code: 'km', name: "Xmercha" },
+  { code: 'rw', name: "Kinyanvanda" },
+  { code: 'ko', name: "Koreyscha" },
+  { code: 'ku', name: "Kurdcha" },
+  { code: 'ky', name: "Qirgʻizcha" },
+  { code: 'lo', name: "Laoscha" },
+  { code: 'lv', name: "Latviyacha" },
+  { code: 'lt', name: "Litvacha" },
+  { code: 'lb', name: "Lyuksemburgcha" },
+  { code: 'mk', name: "Makedoncha" },
+  { code: 'mg', name: "Malagasiycha" },
+  { code: 'ms', name: "Malaycha" },
+  { code: 'ml', name: "Malayalam" },
+  { code: 'mt', name: "Maltacha" },
+  { code: 'mi', name: "Maoriycha" },
+  { code: 'mr', name: "Marathicha" },
+  { code: 'mn', name: "Mo'g'ulcha" },
+  { code: 'my', name: "Birmacha" },
+  { code: 'ne', name: "Nepalcha" },
+  { code: 'no', name: "Norvegcha" },
+  { code: 'ny', name: "Nyanja (Chichewa)" },
+  { code: 'or', name: "Odiyacha" },
+  { code: 'ps', name: "Pashtuncha" },
+  { code: 'fa', name: "Forscha" },
+  { code: 'pl', name: "Polshacha" },
+  { code: 'pt', name: "Portugalcha" },
+  { code: 'pa', name: "Panjobcha" },
+  { code: 'ro', name: "Rumincha" },
+  { code: 'ru', name: "Ruscha" },
+  { code: 'sm', name: "Samoacha" },
+  { code: 'gd', name: "Shotlandiya Keltcha" },
+  { code: 'sr', name: "Serbcha" },
+  { code: 'st', name: "Janubiy Sotonicha" },
+  { code: 'sn', name: "Shonacha" },
+  { code: 'sd', name: "Sindhicha" },
+  { code: 'si', name: "Singalacha" },
+  { code: 'sk', name: "Slovakcha" },
+  { code: 'sl', name: "Slovencha" },
+  { code: 'so', name: "Somalicha" },
+  { code: 'es', name: "Ispancha" },
+  { code: 'su', name: "Sundalikcha" },
+  { code: 'sw', name: "Svahilicha" },
+  { code: 'sv', name: "Shvedcha" },
+  { code: 'tl', name: "Tagalogcha (Filipincha)" },
+  { code: 'tg', name: "Tojikcha" },
+  { code: 'ta', name: "Tamilcha" },
+  { code: 'tt', name: "Tatarcha" },
+  { code: 'te', name: "Telugu" },
+  { code: 'th', name: "Tailandcha" },
+  { code: 'tr', name: "Turkcha" },
+  { code: 'tk', name: "Turkmancha" },
+  { code: 'uk', name: "Ukraincha" },
+  { code: 'ur', name: "Urducha" },
+  { code: 'ug', name: "Uyg'urcha" },
+  { code: 'uz', name: "O'zbekcha" },
+  { code: 'vi', name: "Vyetnamcha" },
+  { code: 'cy', name: "Uelscha" },
+  { code: 'xh', name: "Xosa" },
+  { code: 'yi', name: "Idish" },
+  { code: 'yo', name: "Yoruba" },
+  { code: 'zu', name: "Zulu" }
+];
+
+const LANG_NAMES = {};
+LANGUAGES.forEach(l => LANG_NAMES[l.code] = l.name);
+LANG_NAMES['auto'] = 'Avtomatik';
+
+// =============================================
+// STATE
+// =============================================
+let state = {
+  sourceLang: 'auto',
+  targetLang: 'en',
+  currentTab: 'text',
+  isListening: false,
+  isTranslating: false,
+  history: JSON.parse(localStorage.getItem('tarjimon_history') || '[]'),
+  saved: JSON.parse(localStorage.getItem('tarjimon_saved') || '[]'),
+  theme: localStorage.getItem('tarjimon_theme') || 'light',
+  recognition: null,
+  ttsPlaying: false,
+  deferredInstallPrompt: null,
+  modalTarget: null, // 'source' or 'target'
+};
+
+// =============================================
+// THEME
+// =============================================
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  state.theme = theme;
+  localStorage.setItem('tarjimon_theme', theme);
+  const icon = document.querySelector('#themeToggle .material-icons-round');
+  icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+}
+
+applyTheme(state.theme);
+
+document.getElementById('themeToggle').onclick = () => {
+  applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+};
+
+// =============================================
+// TABS
+// =============================================
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    state.currentTab = tab.dataset.tab;
+    renderTab();
+  });
+});
+
+function renderTab() {
+  const panels = document.getElementById('panels');
+  const voicePanel = document.getElementById('voicePanel');
+  const historySection = document.getElementById('historySection');
+  const translateBtn = document.getElementById('translateBtn');
+  const titleEl = document.getElementById('sectionTitleText');
+
+  panels.style.display = 'grid';
+  voicePanel.classList.remove('active');
+  historySection.style.display = 'none';
+  translateBtn.style.display = '';
+
+  if (state.currentTab === 'text') {
+    // default
+  } else if (state.currentTab === 'voice') {
+    voicePanel.classList.add('active');
+    panels.style.display = 'grid';
+    translateBtn.style.display = 'none';
+    if (!state.isListening) startVoiceRecognition();
+  } else if (state.currentTab === 'saved') {
+    historySection.style.display = 'block';
+    titleEl.textContent = 'Saqlangan tarjimalar';
+    renderHistoryList(state.saved, true);
+  } else if (state.currentTab === 'history') {
+    historySection.style.display = 'block';
+    titleEl.textContent = 'So\'nggi tarjimalar';
+    renderHistoryList(state.history, false);
+  }
+}
+
+// =============================================
+// LANGUAGE SELECTION
+// =============================================
+const quickSourceLangs = ['auto', 'uz', 'ru', 'en'];
+const quickTargetLangs = ['uz', 'en', 'ru'];
+
+function getLangName(code) {
+  return LANG_NAMES[code] || code;
+}
+
+function updateLangBar() {
+  // Source
+  document.querySelectorAll('#sourceLangs .lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === state.sourceLang);
+  });
+
+  // Target
+  document.querySelectorAll('#targetLangs .lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === state.targetLang);
+  });
+
+  document.getElementById('sourceLangLabel').textContent = getLangName(state.sourceLang);
+  document.getElementById('targetLangLabel').textContent = getLangName(state.targetLang);
+
+  // Swap disabled if source is auto
+  document.getElementById('swapBtn').disabled = state.sourceLang === 'auto';
+}
+
+// Source lang clicks
+document.querySelectorAll('#sourceLangs .lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.sourceLang = btn.dataset.lang;
+    updateLangBar();
+    if (document.getElementById('sourceText').value.trim()) doTranslate();
+  });
+});
+
+// Target lang clicks
+document.querySelectorAll('#targetLangs .lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.targetLang = btn.dataset.lang;
+    updateLangBar();
+    if (document.getElementById('sourceText').value.trim()) doTranslate();
+  });
+});
+
+// Swap
+document.getElementById('swapBtn').onclick = () => {
+  if (state.sourceLang === 'auto') return;
+  const src = state.sourceLang;
+  state.sourceLang = state.targetLang;
+  state.targetLang = src;
+
+  // Also swap text
+  const sourceText = document.getElementById('sourceText');
+  const resultEl = document.getElementById('resultArea');
+  const currentResult = resultEl.dataset.plainText || '';
+  if (currentResult) {
+    sourceText.value = currentResult;
+    updateCharCount();
+  }
+
+  updateLangBar();
+  if (sourceText.value.trim()) doTranslate();
+};
+
+// More langs modal
+document.getElementById('moreSourceBtn').onclick = () => openLangModal('source');
+document.getElementById('moreTargetBtn').onclick = () => openLangModal('target');
+
+updateLangBar();
+
+// =============================================
+// LANGUAGE MODAL
+// =============================================
+function openLangModal(target) {
+  state.modalTarget = target;
+  const modal = document.getElementById('langModal');
+  const title = document.getElementById('modalTitle');
+  title.textContent = target === 'source' ? 'Manba tilini tanlang' : 'Tarjima tilini tanlang';
+  document.getElementById('langSearch').value = '';
+  renderLangList('');
+  modal.classList.add('open');
+  setTimeout(() => document.getElementById('langSearch').focus(), 100);
+}
+
+function closeLangModal() {
+  document.getElementById('langModal').classList.remove('open');
+}
+
+document.getElementById('closeModal').onclick = closeLangModal;
+document.getElementById('langModal').onclick = (e) => {
+  if (e.target === document.getElementById('langModal')) closeLangModal();
+};
+
+document.getElementById('langSearch').oninput = (e) => {
+  renderLangList(e.target.value.toLowerCase());
+};
+
+function renderLangList(query) {
+  const list = document.getElementById('langList');
+  const target = state.modalTarget;
+  let langs = [...LANGUAGES];
+
+  if (target === 'source') {
+    langs = [{ code: 'auto', name: 'Tilni avtomatik aniqlash' }, ...langs];
+  }
+
+  if (query) {
+    langs = langs.filter(l => l.name.toLowerCase().includes(query) || l.code.toLowerCase().includes(query));
+  }
+
+  const selected = target === 'source' ? state.sourceLang : state.targetLang;
+
+  list.innerHTML = langs.map(l => `
+    <div class="lang-item ${l.code === selected ? 'selected' : ''}" data-code="${l.code}">
+      ${l.code === selected ? '<span class="material-icons-round">check</span>' : '<span style="width:18px;display:inline-block"></span>'}
+      ${l.name}
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.lang-item').forEach(item => {
+    item.onclick = () => {
+      const code = item.dataset.code;
+      if (target === 'source') {
+        state.sourceLang = code;
+        // Update quick lang bar if needed
+      } else {
+        state.targetLang = code;
+      }
+      updateLangBar();
+      closeLangModal();
+      if (document.getElementById('sourceText').value.trim()) doTranslate();
+    };
+  });
+}
+
+// =============================================
+// TRANSLATION API
+// =============================================
+let translateTimer = null;
+
+function doTranslate() {
+  const text = document.getElementById('sourceText').value.trim();
+  if (!text) {
+    clearResult();
+    return;
+  }
+
+  clearTimeout(translateTimer);
+  showLoading();
+
+  translateTimer = setTimeout(async () => {
+    try {
+      const result = await translateText(text, state.sourceLang, state.targetLang);
+      showResult(result, text);
+    } catch (err) {
+      showError('Tarjima amalga oshmadi: ' + err.message);
+      clearResult();
+    }
+  }, 600);
+}
+
+async function translateText(text, from, to) {
+  // Use Google Translate unofficial API (free, no key needed)
+  const sl = from === 'auto' ? 'auto' : from;
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${to}&dt=t&dt=rm&dt=ld&q=${encodeURIComponent(text)}`;
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+  const data = await response.json();
+
+  // Extract translation
+  let translation = '';
+  if (data[0]) {
+    translation = data[0].map(seg => seg && seg[0] ? seg[0] : '').join('');
+  }
+
+  // Transliteration
+  let romanization = '';
+  if (data[0]) {
+    const roms = data[0].map(seg => seg && seg[2] ? seg[2] : '').filter(Boolean);
+    romanization = roms.join(' ');
+  }
+
+  // Detected language
+  let detectedLang = from;
+  if (from === 'auto' && data[2]) {
+    detectedLang = data[2];
+  }
+
+  return { translation, romanization, detectedLang };
+}
+
+function showLoading() {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    <div class="loading-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  `;
+  resultArea.dataset.plainText = '';
+  document.getElementById('transliteration').style.display = 'none';
+  setResultActions(false);
+}
+
+function showResult(result, sourceText) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = '';
+  resultArea.textContent = result.translation;
+  resultArea.dataset.plainText = result.translation;
+
+  // Transliteration
+  const translit = document.getElementById('transliteration');
+  if (result.romanization && result.romanization !== result.translation) {
+    translit.textContent = result.romanization;
+    translit.style.display = 'block';
+  } else {
+    translit.style.display = 'none';
+  }
+
+  setResultActions(true);
+
+  // Save to history
+  addToHistory({
+    id: Date.now(),
+    source: sourceText,
+    result: result.translation,
+    sourceLang: result.detectedLang !== 'auto' ? result.detectedLang : state.sourceLang,
+    targetLang: state.targetLang,
+    time: new Date().toISOString()
+  });
+
+  // Update feedback state
+  document.getElementById('likeBtn').classList.remove('liked');
+  document.getElementById('dislikeBtn').classList.remove('disliked');
+}
+
+function clearResult() {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = '<span class="result-placeholder">Tarjima bu yerda ko\'rinadi</span>';
+  resultArea.dataset.plainText = '';
+  document.getElementById('transliteration').style.display = 'none';
+  setResultActions(false);
+}
+
+function setResultActions(enabled) {
+  ['listenResultBtn', 'starBtn', 'copyResultBtn', 'shareBtn', 'likeBtn', 'dislikeBtn'].forEach(id => {
+    document.getElementById(id).disabled = !enabled;
+  });
+}
+
+// =============================================
+// CHAR COUNT & INPUT
+// =============================================
+const sourceText = document.getElementById('sourceText');
+const charCount = document.getElementById('charCount');
+const clearBtn = document.getElementById('clearBtn');
+
+function updateCharCount() {
+  const len = sourceText.value.length;
+  charCount.textContent = `${len} / 5000`;
+  charCount.classList.toggle('near-limit', len > 4500);
+  clearBtn.style.display = len > 0 ? 'grid' : 'none';
+  document.getElementById('copySourceBtn').disabled = len === 0;
+}
+
+sourceText.addEventListener('input', () => {
+  updateCharCount();
+  doTranslate();
+});
+
+clearBtn.onclick = () => {
+  sourceText.value = '';
+  updateCharCount();
+  clearResult();
+  sourceText.focus();
+};
+
+// Mobile translate button
+document.getElementById('translateBtn').onclick = doTranslate;
+
+// =============================================
+// PASTE
+// =============================================
+document.getElementById('pasteBtn').onclick = async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    sourceText.value = text.slice(0, 5000);
+    updateCharCount();
+    doTranslate();
+    showToast('Matn joylashtirildi', 'content_paste', 'success');
+  } catch {
+    showToast('Clipboard-ga ruxsat yo\'q', 'error', 'error');
+  }
+};
+
+// =============================================
+// COPY
+// =============================================
+document.getElementById('copySourceBtn').onclick = async () => {
+  await copyText(sourceText.value, 'copySourceBtn');
+};
+
+document.getElementById('copyResultBtn').onclick = async () => {
+  const text = document.getElementById('resultArea').dataset.plainText;
+  if (text) await copyText(text, 'copyResultBtn');
+};
+
+async function copyText(text, btnId) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById(btnId);
+    btn.classList.add('copied');
+    btn.querySelector('.material-icons-round').textContent = 'check';
+    showToast('Nusxalandi!', 'content_copy', 'success');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.querySelector('.material-icons-round').textContent = 'content_copy';
+    }, 2000);
+  } catch {
+    showToast('Nusxalash amalga oshmadi', 'error', 'error');
+  }
+}
+
+// =============================================
+// SHARE
+// =============================================
+document.getElementById('shareBtn').onclick = async () => {
+  const text = document.getElementById('resultArea').dataset.plainText;
+  const source = sourceText.value;
+  if (!text) return;
+
+  const shareData = {
+    title: 'Tarjimon',
+    text: `${source}\n→ ${text}`,
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(`${source}\n→ ${text}`);
+      showToast('Matn nusxalandi (ulashish uchun)', 'share', 'info');
+    }
+  } catch (err) {
+    if (err.name !== 'AbortError') showToast('Ulashish amalga oshmadi', 'error', 'error');
+  }
+};
+
+// =============================================
+// TTS - TEXT TO SPEECH
+// =============================================
+function speakText(text, lang) {
+  if (!window.speechSynthesis) {
+    showToast('Bu brauzer TTS-ni qo\'llab-quvvatlamaydi', 'volume_off', 'error');
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang;
+  utterance.rate = 0.9;
+  utterance.pitch = 1;
+
+  utterance.onstart = () => {
+    document.getElementById('listenResultBtn').querySelector('.material-icons-round').textContent = 'stop';
+  };
+  utterance.onend = utterance.onerror = () => {
+    document.getElementById('listenResultBtn').querySelector('.material-icons-round').textContent = 'volume_up';
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+document.getElementById('listenResultBtn').onclick = () => {
+  const text = document.getElementById('resultArea').dataset.plainText;
+  if (!text) return;
+
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    document.getElementById('listenResultBtn').querySelector('.material-icons-round').textContent = 'volume_up';
+    return;
+  }
+
+  speakText(text, state.targetLang);
+};
+
+// =============================================
+// SPEECH RECOGNITION (MIC)
+// =============================================
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+document.getElementById('micBtn').onclick = () => {
+  if (state.isListening) {
+    stopRecognition();
+  } else {
+    startRecognitionInline();
+  }
+};
+
+function startRecognitionInline() {
+  if (!SpeechRecognition) {
+    showToast('Bu brauzer ovozni tanishni qo\'llab-quvvatlamaydi', 'mic_off', 'error');
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = state.sourceLang === 'auto' ? 'uz-UZ' : state.sourceLang;
+  recognition.interimResults = true;
+  recognition.continuous = false;
+
+  state.recognition = recognition;
+  state.isListening = true;
+
+  const micBtn = document.getElementById('micBtn');
+  micBtn.classList.remove('idle');
+  micBtn.classList.add('listening');
+  micBtn.querySelector('.material-icons-round').textContent = 'stop';
+
+  recognition.onresult = (event) => {
+    let interim = '';
+    let final = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (event.results[i].isFinal) {
+        final += event.results[i][0].transcript;
+      } else {
+        interim += event.results[i][0].transcript;
+      }
+    }
+
+    if (final) {
+      sourceText.value = final;
+    } else if (interim) {
+      sourceText.value = interim;
+    }
+    updateCharCount();
+  };
+
+  recognition.onend = () => {
+    state.isListening = false;
+    micBtn.classList.remove('listening');
+    micBtn.classList.add('idle');
+    micBtn.querySelector('.material-icons-round').textContent = 'mic';
+    state.recognition = null;
+
+    if (sourceText.value.trim()) doTranslate();
+  };
+
+  recognition.onerror = (event) => {
+    state.isListening = false;
+    micBtn.classList.remove('listening');
+    micBtn.classList.add('idle');
+    micBtn.querySelector('.material-icons-round').textContent = 'mic';
+
+    if (event.error !== 'aborted') {
+      const msgs = {
+        'no-speech': 'Ovoz aniqlanmadi',
+        'not-allowed': 'Mikrofonga ruxsat berilmagan',
+        'network': 'Tarmoq xatosi'
+      };
+      showToast(msgs[event.error] || 'Xato: ' + event.error, 'mic_off', 'error');
+    }
+  };
+
+  try {
+    recognition.start();
+    showToast('Gapiring...', 'mic', 'info');
+  } catch (e) {
+    showToast('Mikrofon xatosi', 'mic_off', 'error');
+  }
+}
+
+function stopRecognition() {
+  if (state.recognition) {
+    state.recognition.stop();
+    state.recognition = null;
+  }
+  state.isListening = false;
+}
+
+// Voice tab recognition
+function startVoiceRecognition() {
+  if (!SpeechRecognition) {
+    document.getElementById('voiceStatusText').textContent = 'Bu brauzer ovozni qo\'llab-quvvatlamaydi';
+    return;
+  }
+
+  document.getElementById('voiceStatusText').textContent = 'Gapiring...';
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = state.sourceLang === 'auto' ? 'uz-UZ' : state.sourceLang;
+  recognition.interimResults = true;
+  state.recognition = recognition;
+  state.isListening = true;
+
+  recognition.onresult = (event) => {
+    let text = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      text += event.results[i][0].transcript;
+    }
+    sourceText.value = text;
+    updateCharCount();
+    document.getElementById('voiceStatusText').textContent = text;
+  };
+
+  recognition.onend = () => {
+    state.isListening = false;
+    if (sourceText.value.trim()) {
+      doTranslate();
+      // Switch to text tab to show result
+      setTimeout(() => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('[data-tab="text"]').classList.add('active');
+        state.currentTab = 'text';
+        renderTab();
+      }, 500);
+    }
+  };
+
+  recognition.onerror = () => {
+    state.isListening = false;
+    document.getElementById('voiceStatusText').textContent = 'Xato yuz berdi';
+  };
+
+  recognition.start();
+}
+
+document.getElementById('voiceStopBtn').onclick = () => {
+  stopRecognition();
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-tab="text"]').classList.add('active');
+  state.currentTab = 'text';
+  renderTab();
+};
+
+// =============================================
+// HISTORY & SAVED
+// =============================================
+function addToHistory(item) {
+  // Remove duplicate
+  state.history = state.history.filter(h =>
+    !(h.source === item.source && h.targetLang === item.targetLang)
+  );
+  state.history.unshift(item);
+  if (state.history.length > 100) state.history.pop();
+  localStorage.setItem('tarjimon_history', JSON.stringify(state.history));
+}
+
+function renderHistoryList(items, isSaved) {
+  const list = document.getElementById('historyList');
+  if (!items.length) {
+    list.innerHTML = `
+      <div style="text-align:center;padding:40px 20px;color:var(--text-hint)">
+        <span class="material-icons-round" style="font-size:48px;display:block;margin-bottom:12px">${isSaved ? 'bookmark_border' : 'history'}</span>
+        ${isSaved ? 'Hech narsa saqlanmagan' : 'Tarix bo\'sh'}
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = items.map(item => `
+    <div class="history-item" data-id="${item.id}">
+      <div class="history-content">
+        <div class="history-langs">
+          ${getLangName(item.sourceLang)}
+          <span class="material-icons-round">arrow_forward</span>
+          ${getLangName(item.targetLang)}
+        </div>
+        <div class="history-source">${escapeHtml(item.source)}</div>
+        <div class="history-result">${escapeHtml(item.result)}</div>
+      </div>
+      <button class="history-del" data-id="${item.id}" title="O'chirish">
+        <span class="material-icons-round">close</span>
+      </button>
+    </div>
+  `).join('');
+
+  // Click to load
+  list.querySelectorAll('.history-item').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.history-del')) return;
+      const id = parseInt(el.dataset.id);
+      const item = items.find(h => h.id === id);
+      if (!item) return;
+
+      state.sourceLang = item.sourceLang;
+      state.targetLang = item.targetLang;
+      sourceText.value = item.source;
+      updateCharCount();
+      updateLangBar();
+
+      // Switch to text tab
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-tab="text"]').classList.add('active');
+      state.currentTab = 'text';
+      renderTab();
+
+      doTranslate();
+    });
+  });
+
+  // Delete
+  list.querySelectorAll('.history-del').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = parseInt(btn.dataset.id);
+      if (isSaved) {
+        state.saved = state.saved.filter(h => h.id !== id);
+        localStorage.setItem('tarjimon_saved', JSON.stringify(state.saved));
+        renderHistoryList(state.saved, true);
+      } else {
+        state.history = state.history.filter(h => h.id !== id);
+        localStorage.setItem('tarjimon_history', JSON.stringify(state.history));
+        renderHistoryList(state.history, false);
+      }
+    });
+  });
+}
+
+document.getElementById('clearHistoryBtn').onclick = () => {
+  if (state.currentTab === 'saved') {
+    state.saved = [];
+    localStorage.setItem('tarjimon_saved', '[]');
+    renderHistoryList(state.saved, true);
+  } else {
+    state.history = [];
+    localStorage.setItem('tarjimon_history', '[]');
+    renderHistoryList(state.history, false);
+  }
+  showToast('Tozalandi', 'delete_sweep', 'info');
+};
+
+document.getElementById('historyToggleBtn').onclick = () => {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-tab="history"]').classList.add('active');
+  state.currentTab = 'history';
+  renderTab();
+};
+
+// =============================================
+// STAR / SAVE
+// =============================================
+document.getElementById('starBtn').onclick = () => {
+  const text = document.getElementById('resultArea').dataset.plainText;
+  if (!text) return;
+
+  const btn = document.getElementById('starBtn');
+  const icon = btn.querySelector('.material-icons-round');
+
+  const item = {
+    id: Date.now(),
+    source: sourceText.value,
+    result: text,
+    sourceLang: state.sourceLang,
+    targetLang: state.targetLang,
+    time: new Date().toISOString()
+  };
+
+  const isSaved = state.saved.some(s => s.source === item.source && s.targetLang === item.targetLang);
+
+  if (isSaved) {
+    state.saved = state.saved.filter(s => !(s.source === item.source && s.targetLang === item.targetLang));
+    icon.textContent = 'star_border';
+    btn.classList.remove('starred');
+    showToast('Saqlashdan olib tashlandi', 'star_border', 'info');
+  } else {
+    state.saved.unshift(item);
+    icon.textContent = 'star';
+    btn.classList.add('starred');
+    showToast('Saqlandi!', 'star', 'success');
+  }
+
+  localStorage.setItem('tarjimon_saved', JSON.stringify(state.saved));
+};
+
+// =============================================
+// FEEDBACK
+// =============================================
+document.getElementById('likeBtn').onclick = () => {
+  document.getElementById('likeBtn').classList.toggle('liked');
+  document.getElementById('dislikeBtn').classList.remove('disliked');
+  showToast('Rahmat!', 'thumb_up', 'success');
+};
+
+document.getElementById('dislikeBtn').onclick = () => {
+  document.getElementById('dislikeBtn').classList.toggle('disliked');
+  document.getElementById('likeBtn').classList.remove('liked');
+  showToast('Fikringiz uchun rahmat', 'thumb_down', 'info');
+};
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(message, icon = 'info', type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="material-icons-round">${icon}</span>${message}`;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    toast.style.transition = 'all 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+
+function showError(msg) {
+  showToast(msg, 'error', 'error');
+}
+
+// =============================================
+// OFFLINE DETECTION
+// =============================================
+function updateOnlineStatus() {
+  document.getElementById('offlineBanner').classList.toggle('visible', !navigator.onLine);
+}
+
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+// =============================================
+// PWA - SERVICE WORKER
+// =============================================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+// Install prompt
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  state.deferredInstallPrompt = e;
+
+  const prompt = document.getElementById('installPrompt');
+  if (!localStorage.getItem('tarjimon_install_dismissed')) {
+    prompt.classList.add('show');
+  }
+});
+
+document.getElementById('installBtn').onclick = async () => {
+  if (!state.deferredInstallPrompt) return;
+  state.deferredInstallPrompt.prompt();
+  const { outcome } = await state.deferredInstallPrompt.userChoice;
+  if (outcome === 'accepted') {
+    showToast('Ilova o\'rnatildi!', 'install_mobile', 'success');
+  }
+  state.deferredInstallPrompt = null;
+  document.getElementById('installPrompt').classList.remove('show');
+};
+
+document.getElementById('dismissInstall').onclick = () => {
+  document.getElementById('installPrompt').classList.remove('show');
+  localStorage.setItem('tarjimon_install_dismissed', '1');
+};
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installPrompt').classList.remove('show');
+  showToast('Tarjimon o\'rnatildi!', 'check_circle', 'success');
+});
+
+// =============================================
+// KEYBOARD SHORTCUTS
+// =============================================
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    doTranslate();
+  }
+  if (e.key === 'Escape') {
+    closeLangModal();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    sourceText.focus();
+    sourceText.select();
+  }
+});
+
+// =============================================
+// UTILS
+// =============================================
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// =============================================
+// INIT
+// =============================================
+updateCharCount();
+</script>
+</body>
+</html>
